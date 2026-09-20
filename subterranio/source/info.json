@@ -1,17 +1,17 @@
 {
 	"name": "subterranio",
-	"version": "1.0.1",
+	"version": "1.0.2",
 	"title": "Subterranio",
 	"author": "Nicholas Tuttle",
 	"factorio_version": "2.1",
 	"dependencies": [
 		"base",
         "space-age >= 2.1.0",
-        "subterranio-base >= 1.0.1",
-		"subterranio-nauvis >= 1.0.1",
-		"subterranio-fulgora >= 1.0.1",
-		"subterranio-vulcanus >= 1.0.1",
-		"subterranio-gleba >= 1.0.1"
+        "subterranio-base >= 1.0.2",
+		"subterranio-nauvis >= 1.0.2",
+		"subterranio-fulgora >= 1.0.4",
+		"subterranio-vulcanus >= 1.0.4",
+		"subterranio-gleba >= 1.0.3"
 	],
 	"space_travel_required": true,
 	"description": "Explore underground caverns, but beware what other creatures lurk in the dark. Bring some lights... and some guns"

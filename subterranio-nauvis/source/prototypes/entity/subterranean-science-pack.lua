@@ -5,8 +5,8 @@ local constants = require("scripts.constants")
 local subterranean_science_item = {
     type = "tool",
     name = "subterranean-science-pack",
-    icon = subterrain.subterranean_science_pack_image_path,
-    icon_size = subterrain.subterranean_science_pack_image_size,
+    icon = constants.subterranean_science_pack_image_path,
+    icon_size = constants.subterranean_science_pack_image_size,
     subgroup = "science-pack",
     order = "gz[subterranean-science-pack]",
     default_import_location = "nauvis",
@@ -57,8 +57,8 @@ local subterranean_science_recipe = {
 local subterranean_science_tech = {
     type = "technology",
     name = "subterranean-science-pack",
-    icon = subterrain.subterranean_science_pack_image_path,
-    icon_size = subterrain.subterranean_science_pack_image_size,
+    icon = constants.subterranean_science_pack_image_path,
+    icon_size = constants.subterranean_science_pack_image_size,
     effects =
     {
         {

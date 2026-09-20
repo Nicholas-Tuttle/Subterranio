@@ -79,8 +79,8 @@ end
 local recipe = {
   type = "recipe",
   name = "heat-resistant-cave-scaffolding",
-  icon = subterrain.cave_scaffolding_image_path,
-  icon_size = subterrain.cave_scaffolding_image_size,
+  icon = constants.cave_scaffolding_image_path,
+  icon_size = constants.cave_scaffolding_image_size,
   enabled = false,
   energy_required = 20,
   ingredients = ingredients,

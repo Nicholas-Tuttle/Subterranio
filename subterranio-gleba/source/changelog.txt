@@ -56,3 +56,8 @@ Version: 1.0.2
 Date: 2026-07-19
   Changes:
     - Fixing thawing recipes being in wrong category
+---------------------------------------------------------------------------------------------------
+Version: 1.0.3
+Date: 2026-09-20
+  Changes:
+    - Fixed potential crash on startup

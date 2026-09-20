@@ -1,5 +1,3 @@
-require("lib.data-stage")
-
 require("prototypes.entities.advanced-chemical-plant")
 require("prototypes.entities.boron")
 require("prototypes.entities.cobalt")

@@ -1,13 +1,13 @@
 {
 	"name": "subterranio-gleba",
-	"version": "1.0.2",
+	"version": "1.0.3",
 	"title": "Subterranio - Gleba",
 	"author": "Nicholas Tuttle",
 	"factorio_version": "2.1",
 	"dependencies": [
 		"base",
 		"space-age >= 2.1.0",
-        "subterranio-base >= 1.0.1",
+        "subterranio-base >= 1.0.2",
 
 		"(?) Assembler-Reskin >= 1.0.3"
 	],

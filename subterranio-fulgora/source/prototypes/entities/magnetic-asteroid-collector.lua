@@ -8,6 +8,7 @@ entity.arm_speed_base = 0.5
 entity.arm_speed_quality_scaling = 0.1
 entity.arm_angular_speed_cap_base = 0.25
 entity.arm_angular_speed_cap_quality_scaling = 0.25
+entity.minable.result = "magnetic-asteroid-collector"
 
 -- entity.graphics_set.below_arm_pictures = nil
 -- entity.graphics_set.arm_head_animation = nil

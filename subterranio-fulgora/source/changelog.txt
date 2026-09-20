@@ -84,3 +84,8 @@ Date: 2026-07-12
   Changes:
     - Switching Fulgoran underground walls to a cliff type with a new explosive so they can be destroyed
     - Adding auto-target setting (default enabled) to Fulguran underground gates
+---------------------------------------------------------------------------------------------------
+Version: 1.0.4
+Date: 2026-09-20
+  Changes:
+    - Fixing magnetic asteroid collector mining results not giving correct item

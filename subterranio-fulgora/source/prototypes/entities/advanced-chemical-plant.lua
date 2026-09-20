@@ -7,21 +7,39 @@ entity.icon = nil
 entity.minable.result = "advanced-chemical-plant"
 entity.module_slots = 6
 
-local north_layer = entity.graphics_set.animation.north.layers[1]
-north_layer.tint = constants.fulgoran_subway_tint
-north_layer.scale = north_layer.scale * 4 / 3
+if entity and entity.graphics_set and entity.graphics_set.animation then
+    if entity.graphics_set.animation.north and entity.graphics_set.animation.north.layers then
+        local north_layer = entity.graphics_set.animation.north.layers[1]
+        if north_layer then
+            north_layer.tint = constants.fulgoran_subway_tint
+            north_layer.scale = north_layer.scale * 4 / 3
+        end
+    end
 
-local east_layer = entity.graphics_set.animation.east.layers[1]
-east_layer.tint = constants.fulgoran_subway_tint
-east_layer.scale = east_layer.scale * 4 / 3
+    if entity.graphics_set.animation.east and entity.graphics_set.animation.east.layers then
+        local east_layer = entity.graphics_set.animation.east.layers[1]
+        if east_layer then
+            east_layer.tint = constants.fulgoran_subway_tint
+            east_layer.scale = east_layer.scale * 4 / 3
+        end
+    end
 
-local south_layer = entity.graphics_set.animation.south.layers[1]
-south_layer.tint = constants.fulgoran_subway_tint
-south_layer.scale = south_layer.scale * 4 / 3
+    if entity.graphics_set.animation.south and entity.graphics_set.animation.south.layers then
+        local south_layer = entity.graphics_set.animation.south.layers[1]
+        if south_layer then
+            south_layer.tint = constants.fulgoran_subway_tint
+            south_layer.scale = south_layer.scale * 4 / 3
+        end
+    end
 
-local west_layer = entity.graphics_set.animation.west.layers[1]
-west_layer.tint = constants.fulgoran_subway_tint
-west_layer.scale = west_layer.scale * 4 / 3
+    if entity.graphics_set.animation.west and entity.graphics_set.animation.west.layers then
+        local west_layer = entity.graphics_set.animation.west.layers[1]
+        if west_layer then
+            west_layer.tint = constants.fulgoran_subway_tint
+            west_layer.scale = west_layer.scale * 4 / 3
+        end
+    end
+end
 
 entity.collision_box = { { -1.7, -1.7 }, { 1.7, 1.7 } }
 entity.selection_box = { { -2.0, -2.0 }, { 2.0, 2.0 } }

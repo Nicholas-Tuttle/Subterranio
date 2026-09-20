@@ -90,3 +90,4 @@ Date: 2026-09-20
   Changes:
     - Fixing magnetic asteroid collector mining results not giving correct item
     - Fixed potential crash on startup
+    - Fixed crash with advanced chemical plant graphics when other mods are installed

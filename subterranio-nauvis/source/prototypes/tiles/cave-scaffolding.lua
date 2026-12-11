@@ -1,3 +1,5 @@
+local constants = require("scripts.constants")
+
 local tile = table.deepcopy(data.raw["tile"]["landfill"])
 tile.name = "cave-scaffolding"
 tile.order = "d[subterrain]-b[cave-scaffolding]"
@@ -20,14 +22,14 @@ item.place_as_tile =
   tile_condition = { "cave-wall" }
 }
 item.enabled = false
-item.icon = subterrain.cave_scaffolding_image_path
-item.icon_size = subterrain.cave_scaffolding_image_size
+item.icon = constants.cave_scaffolding_image_path
+item.icon_size = constants.cave_scaffolding_image_size
 
 local tech = {
   type = "technology",
   name = "cave-scaffolding",
-  icon = subterrain.cave_scaffolding_image_path,
-  icon_size = subterrain.cave_scaffolding_image_size,
+  icon = constants.cave_scaffolding_image_path,
+  icon_size = constants.cave_scaffolding_image_size,
   effects = {
     {
       type = "unlock-recipe",
@@ -60,8 +62,8 @@ local tech = {
 local recipe = {
   type = "recipe",
   name = "cave-scaffolding",
-  icon = subterrain.cave_scaffolding_image_path,
-  icon_size = subterrain.cave_scaffolding_image_size,
+  icon = constants.cave_scaffolding_image_path,
+  icon_size = constants.cave_scaffolding_image_size,
   enabled = false,
   energy_required = 20,
   ingredients = {

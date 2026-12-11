@@ -1,12 +1,13 @@
 local item_sounds = require("__base__.prototypes.item_sounds")
+local constants = require("scripts.constants")
 
 local equipment = {
     type = "movement-bonus-equipment",
     name = "tunnelling-drill-equipment",
     sprite = {
-        filename = subterrain.tunnelling_drill_equipment_path,
-        width = subterrain.tunnelling_drill_equipment_size,
-        height = subterrain.tunnelling_drill_equipment_size,
+        filename = constants.tunnelling_drill_equipment_path,
+        width = constants.tunnelling_drill_equipment_size,
+        height = constants.tunnelling_drill_equipment_size,
         priority = "medium",
         scale = 0.5
     },
@@ -28,8 +29,8 @@ local equipment = {
 local item = {
     type = "item",
     name = "tunnelling-drill-equipment",
-    icon = subterrain.tunnelling_drill_equipment_path,
-    icon_size = subterrain.tunnelling_drill_equipment_size,
+    icon = constants.tunnelling_drill_equipment_path,
+    icon_size = constants.tunnelling_drill_equipment_size,
     place_as_equipment_result = "tunnelling-drill-equipment",
     subgroup = "utility-equipment",
     order = "g[toolbelt]-z[tunnelling-drill-equipment]",
@@ -43,8 +44,8 @@ local item = {
 local technology = {
     type = "technology",
     name = "tunnelling-drill-equipment",
-    icon = subterrain.tunnelling_drill_equipment_path,
-    icon_size = subterrain.tunnelling_drill_equipment_size,
+    icon = constants.tunnelling_drill_equipment_path,
+    icon_size = constants.tunnelling_drill_equipment_size,
     effects =
     {
         {
@@ -79,7 +80,7 @@ local technology = {
 local recipe = {
     type = "recipe",
     name = "tunnelling-drill-equipment",
-    category = "crafting-with-fluid",
+    categories = { "crafting-with-fluid" },
     enabled = false,
     energy_required = 1,
     ingredients = {

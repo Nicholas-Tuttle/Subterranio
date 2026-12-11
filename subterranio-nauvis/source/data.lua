@@ -1,7 +1,3 @@
-_G.subterrain = require("scripts.constants")
-
-require("lib.data-stage")
-
 require("prototypes.decoratives.decoratives-subterranian")
 
 require("prototypes.entity.big-diamond-tipped-mining-drill")

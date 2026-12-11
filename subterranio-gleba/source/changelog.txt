@@ -41,3 +41,23 @@ Date: 2026-06-27
   Changes:
     - Fixing crash when other mods modify assembler images
     - Adding support for mods that modify machine graphics
+---------------------------------------------------------------------------------------------------
+Version: 1.0.0
+Date: 2026-07-02
+  Changes:
+    - 2.1 migration updates
+---------------------------------------------------------------------------------------------------
+Version: 1.0.1
+Date: 2026-07-03
+  Changes:
+    - Adding cave scaffolding for non-Nauvis planets
+---------------------------------------------------------------------------------------------------
+Version: 1.0.2
+Date: 2026-07-19
+  Changes:
+    - Fixing thawing recipes being in wrong category
+---------------------------------------------------------------------------------------------------
+Version: 1.0.3
+Date: 2026-09-20
+  Changes:
+    - Fixed potential crash on startup

@@ -1,4 +1,5 @@
-_G.subterrain = require("scripts.constants")
+_G.subterrain = {}
+require("lib.data-stage")
 
 require("prototypes.entity.geothermal-power-plant")
 require("prototypes.entity.mineshaft-belt")

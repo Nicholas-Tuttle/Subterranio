@@ -1,4 +1,4 @@
--- Adds helper functions for data stage. Shared across all pymods and adapted for use in subterranean surfaces
+-- Adds helper functions for data stage. Shared across all subterranean surface mods
 
 ---Creates a new prototype by cloning 'old' and overwriting it with properties from 'new'. Provide 'nil' as a string in order to delete items inside 'old'
 ---@param old data.AnyPrototype

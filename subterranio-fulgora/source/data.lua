@@ -1,5 +1,3 @@
-require("lib.data-stage")
-
 require("prototypes.entities.advanced-chemical-plant")
 require("prototypes.entities.boron")
 require("prototypes.entities.cobalt")
@@ -23,11 +21,13 @@ require("prototypes.entities.scraps")
 require("prototypes.entities.transformer-station")
 
 require("prototypes.item.electrostatic-tunnelling-drill-equipment")
+require("prototypes.item.fulgoran-wall-explosives")
 require("prototypes.item.subgroups")
 
 require("prototypes.surfaces.subterranean-surface")
 require("prototypes.surfaces.subway-noise-expressions")
 
 require("prototypes.tiles.subway-fulgoran-paving")
+require("prototypes.tiles.electrostatic-cave-scaffolding")
 
 require("prototypes.tipsandtricks.fulgoran-subway")

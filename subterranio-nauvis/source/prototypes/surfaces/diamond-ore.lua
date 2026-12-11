@@ -8,8 +8,8 @@ resource_autoplace.initialize_patch_set("diamond-ore", true)
 local item = {
     type = "item",
     name = "diamond-ore",
-    icon = subterrain.diamond_ore_image_path,
-    icon_size = subterrain.diamond_ore_image_size,
+    icon = constants.diamond_ore_image_path,
+    icon_size = constants.diamond_ore_image_size,
     subgroup = "raw-resource",
     order = "g[diamond-ore]",
     inventory_move_sound = item_sounds.resource_inventory_move,
@@ -44,8 +44,8 @@ local diamond_ore_noise_function = {
 local resource = {
     type = "resource",
     name = "diamond-ore",
-    icon = subterrain.diamond_ore_image_path,
-    icon_size = subterrain.diamond_image_size,
+    icon = constants.diamond_ore_image_path,
+    icon_size = constants.diamond_image_size,
     flags = { "placeable-neutral" },
     order = "a-g-a",
     tree_removal_probability = 1.0,
@@ -81,7 +81,7 @@ local resource = {
     {
         sheet =
         {
-            filename = subterrain.diamond_ore_resource_image_path,
+            filename = constants.diamond_ore_resource_image_path,
             priority = "extra-high",
             size = 64,
             frame_count = 4,
@@ -104,8 +104,8 @@ local diamond_ore_autoplace_control = {
 local technology = {
     type = "technology",
     name = "diamonds",
-    icon = subterrain.diamond_image_path,
-    icon_size = subterrain.diamond_image_size,
+    icon = constants.diamond_image_path,
+    icon_size = constants.diamond_image_size,
     effects =
     {
         {
@@ -117,7 +117,7 @@ local technology = {
     research_trigger =
     {
         type = "mine-entity",
-        entity = "diamond-ore"
+        entities = { "diamond-ore" }
     }
 }
 

@@ -15,6 +15,7 @@
         "out_of_map_tile_type_names",
         "prototypes",
         "util",
+        "settings",
         "rendering"
     ]
 }

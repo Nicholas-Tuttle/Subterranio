@@ -8,6 +8,7 @@ entity.arm_speed_base = 0.5
 entity.arm_speed_quality_scaling = 0.1
 entity.arm_angular_speed_cap_base = 0.25
 entity.arm_angular_speed_cap_quality_scaling = 0.25
+entity.minable.result = "magnetic-asteroid-collector"
 
 -- entity.graphics_set.below_arm_pictures = nil
 -- entity.graphics_set.arm_head_animation = nil
@@ -45,8 +46,8 @@ local recipe = {
     },
     results = { 
         { type = "item", name = "magnetic-asteroid-collector", amount = 1 },
-        { type = "item", name = "damaged-magnetic-packaging", amount = 10, probability = constants.damaged_packaging_return_change, show_details_in_recipe_tooltip = false },
-        { type = "item", name = "magnetic-packaging",         amount = 10, probability = constants.undamaged_packaging_return_change, show_details_in_recipe_tooltip = false },
+        { type = "item", name = "damaged-magnetic-packaging", amount = 10, independent_probability = constants.damaged_packaging_return_change, show_details_in_recipe_tooltip = false },
+        { type = "item", name = "magnetic-packaging",         amount = 10, independent_probability = constants.undamaged_packaging_return_change, show_details_in_recipe_tooltip = false },
     }
 }
 

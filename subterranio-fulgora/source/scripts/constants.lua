@@ -6,8 +6,6 @@ local subterrain_gravity = 8
 local subterrain_magnetic_field = 99
 
 return {
-    boron_chunk_path = "__subterranio-fulgora__/graphics/entity/boron-chunk.png",
-    boron_chunk_size = 256,
     boron_powder_path = "__subterranio-fulgora__/graphics/entity/boron-powder.png",
     boron_powder_size = 256,
     cobalt_ore_path = "__subterranio-fulgora__/graphics/entity/cobalt-ore.png",

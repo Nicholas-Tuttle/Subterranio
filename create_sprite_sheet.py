@@ -1,9 +1,11 @@
+import json
 import os
 import argparse
-import json
 from pathlib import Path
+import shutil
+import time
 from PIL import Image
-
+import subprocess
 
 def best_grid(image_count):
     best = None
@@ -33,7 +35,7 @@ def create_texture_atlas(image_folder, output_path):
 
     if not image_files:
         print("No images found, skipping")
-        return
+        return (None, None, None, None, None, None, None)
 
     # Load all images
     images = [Image.open(path).convert("RGBA") for path in image_files]
@@ -69,6 +71,7 @@ def create_texture_atlas(image_folder, output_path):
     return (len(images), rows, cols, atlas_width, atlas_height, tile_width, tile_height)
 
 def create_lua_info_file(
+        output_image_path,
         output_lua_info_path, 
         atlas_image_count, 
         lines_per_file, 
@@ -80,6 +83,7 @@ def create_lua_info_file(
     ):
     with open(output_lua_info_path, "w") as lua_file:
         lua_file.write(f"""return {{
+    path = "{output_image_path}",
     frame_count = {atlas_image_count},
     lines_per_file = {lines_per_file},
     line_length = {line_length},
@@ -91,28 +95,91 @@ def create_lua_info_file(
 """)
         print(f"Created Lua file info at location {os.path.abspath(output_lua_info_path)}")
 
-def main(images_folder, output_image_name, output_lua_info_path):
-    ## TODO: Add commands to make Blender render the output images. If possible, define the output folder in this script
-    (atlas_image_count, lines_per_file, line_length, atlas_width, atlas_height, tile_width, tile_height) = create_texture_atlas(images_folder, output_image_name)
-    ## TODO: take the information (file name, width, height, image count) from the texture atlas and make a lua file with constants that can be used in other files for easy importing of the sprite sheet
-    create_lua_info_file(output_lua_info_path, atlas_image_count, lines_per_file, line_length, atlas_width, atlas_height, tile_width, tile_height)
+def main(blend_file_path):
+    blend_file_folder = Path(blend_file_path).parent
+    blender_path = Path("""C:\\Program Files\\Blender Foundation\\Blender 5.1\\blender.exe""")
+    if not os.path.exists(blender_path):
+        print(f"Blender path does not exist: {blender_path}")
+        return
+    
+    if not os.path.exists(blend_file_path):
+        print(f"Blend file path does not exist: {blend_file_path}")
+        return
+
+    frame_count_command = subprocess.run([blender_path, "-b", blend_file_path, "--python-expr", """import bpy; s = bpy.context.scene; print(f'{{"start": {s.frame_start}, "end": {s.frame_end}}}')"""], capture_output=True, text=True)
+    frame_count_info = None
+    for line in frame_count_command.stdout.splitlines():
+        if """{"start": """ in line and """"end": """ in line and "}" in line:
+            frame_count_info = json.loads(line.strip())
+            break
+    print(f"Frame count info: {frame_count_info}")
+
+    if frame_count_info is None or frame_count_info["start"] is None or frame_count_info["end"] is None:
+        print("Could not determine frame count info from blender output")
+        return
+
+    result = None
+    image_folder_name = "images"
+    if frame_count_info["start"] - frame_count_info["end"] == 0:
+        result = subprocess.run([blender_path, "-b", blend_file_path, "-o", f"""//{image_folder_name}/{blend_file_path.stem}""", "-F", "PNG", "-f", "1"], shell=True)
+        print(f"Blender render command result return code: {str(result.returncode)}")
+        images_folder = os.path.join(blend_file_folder, image_folder_name)
+
+        blender_output_image_path = os.path.join(blend_file_folder, image_folder_name, f"{blend_file_path.stem}0001.png")
+        image_created = False
+        for i in range(1, 5):
+            image_created = os.path.exists(blender_output_image_path)
+            if image_created:
+                break
+            else:
+                print(f"Image not created at {blender_output_image_path}, waiting 1 second and trying again...")
+                time.sleep(1)
+
+        if not image_created:
+            print(f"Image not created at {blender_output_image_path}")
+            return
+    else:
+        result = subprocess.run([blender_path, "-b", blend_file_path, "-o", f"""//{image_folder_name}/{blend_file_path.stem}""", "-F", "PNG", "-s", str(frame_count_info["start"]), "-e", str(frame_count_info["end"]), "-a"], shell=True)
+        print(f"Blender render command result return code: {str(result.returncode)}")
+        images_folder = os.path.join(blend_file_folder, image_folder_name)
+
+        first_blender_output_image_path = os.path.join(blend_file_folder, image_folder_name, f'{blend_file_path.stem}{frame_count_info["start"]:04d}.png')
+        last_blender_output_image_path = os.path.join(blend_file_folder, image_folder_name, f'{blend_file_path.stem}{frame_count_info["end"]:04d}.png')
+        first_image_created = False
+        last_image_created = False
+        for i in range(1, 5):
+            first_image_created = os.path.exists(first_blender_output_image_path)
+            last_image_created = os.path.exists(last_blender_output_image_path)
+            if first_image_created and last_image_created:
+                break
+            else:
+                print(f"Images not created at {first_blender_output_image_path} or {last_blender_output_image_path}, waiting 1 second and trying again...")
+                time.sleep(1)
+
+        if not first_image_created or not last_image_created:
+            print(f"Images not created at {first_blender_output_image_path} or {last_blender_output_image_path}")
+            return
+
+    path_parts = blend_file_path.parts
+    source_folder_index = path_parts.index("source")
+    mod_folder = path_parts[source_folder_index - 1]
+    after_source_path = Path(*path_parts[source_folder_index + 1:])
+    mod_usable_output_image_path = ("__" + mod_folder + "__\\" + str(after_source_path)).replace("\\", "/").replace(".blend", ".png")
+    print(f"Mod usable output image path: {mod_usable_output_image_path}")
+
+    output_image_path = os.path.join(blend_file_folder, f"{blend_file_path.stem}.png")
+    output_lua_info_path = os.path.join(blend_file_folder, f"{blend_file_path.stem}.lua")
+    (atlas_image_count, lines_per_file, line_length, atlas_width, atlas_height, tile_width, tile_height) = create_texture_atlas(images_folder, output_image_path)
+    create_lua_info_file(mod_usable_output_image_path, output_lua_info_path, atlas_image_count, lines_per_file, line_length, atlas_width, atlas_height, tile_width, tile_height)
+    shutil.rmtree(images_folder)
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(
         prog="Sprite Atlas Creator",
         description="Takes in a folder and combines all png's in that folder into a single texture sheet"
     )
-    parser.add_argument("build_json_path", help="The build.json file path for these textures")
+    parser.add_argument("blend_file_path", help="The *.blend file path for these textures")
     args = parser.parse_args()
 
-    absolute_json_path = os.path.join(os.getcwd(), Path(args.build_json_path))
-    if not os.path.exists(absolute_json_path):
-        print("Could not find build json path, exiting")
-
-    with open(absolute_json_path) as json_file:
-        json_info = json.load(json_file)
-        json_folder = Path(absolute_json_path).parent
-        images_folder = os.path.join(json_folder, json_info["images_folder"])
-        output_image_path = os.path.join(json_folder, json_info["output_image_name"])
-        output_lua_info_path = os.path.join(json_folder, json_info["output_lua_info_path"])
-        main(images_folder, output_image_path, output_lua_info_path)
+    absolute_blend_file_path = Path(os.path.join(os.getcwd(), Path(args.blend_file_path)))
+    main(absolute_blend_file_path)

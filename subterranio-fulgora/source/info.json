@@ -8,6 +8,7 @@
 		"base",
 		"space-age >= 2.1.0",
         "subterranio-base >= 1.0.2",
+		"subterranio-assets >= 0.1.1",
 
 		"(?) Assembler-Reskin >= 1.0.3"
 	],

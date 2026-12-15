@@ -232,7 +232,7 @@ local function add_packed_and_unpacked_recipes(item_key, item_value)
             { type = "item", name = "packed-" .. item_key, amount = 1 }
         },
         results = {
-            { type = "item", name = item_key, amount = item_value.stack_size }
+            { type = "item", name = item_key, amount = packed_stack_size }
         },
         localised_name = { "item-name.unpacked", { "item-name." .. item_key } },
         allow_productivity = false,

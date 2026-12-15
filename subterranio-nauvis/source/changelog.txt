@@ -102,3 +102,8 @@ Version: 1.0.2
 Date: 2026-09-20
   Changes:
     - Fixed potential crash on startup
+---------------------------------------------------------------------------------------------------
+Version: 1.0.3
+Date: 2026-12-14
+  Changes:
+    - Fixed compatibility issue with Krastorio 2. Actual integration with Krastorio 2 is not officially supported and may not work yet

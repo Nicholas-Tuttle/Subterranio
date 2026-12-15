@@ -283,12 +283,16 @@ local function generate(bounding_box, surface, blueprint_name, tile_replacements
         surface.set_tiles(tiles, correct_tiles, remove_colliding_entities, remove_colliding_decoratives)
     end
 
-    local entities = blueprint.blueprint.entities
-    if entities then
-        for _, entity in pairs(entities) do
+    if blueprint.blueprint.entities then
+        local entities = {}
+        for index, entity in ipairs(blueprint.blueprint.entities) do
             local entity_name = entity_replacements and entity_replacements[entity.name] or
                 destroy_entities and entity.name .. "-remnants" or entity.name
-            entity.name = entity_name
+            entities[index] = {
+                name = entity_name,
+                position = entity.position,
+                direction = entity.direction
+            }
         end
 
         local walls = {}

@@ -91,3 +91,8 @@ Date: 2026-09-20
     - Fixing magnetic asteroid collector mining results not giving correct item
     - Fixed potential crash on startup
     - Fixed crash with advanced chemical plant graphics when other mods are installed
+---------------------------------------------------------------------------------------------------
+Version: 1.0.5
+Date: 2026-12-14
+  Changes:
+    - Fixed issue with underground ruins only appearing the first time the room is generated and causing multplayer desyncs

@@ -1,4 +1,5 @@
-local boron_powder = require("__subterranio-assets__/fulgora/graphics/boron-powder/boron-powder.lua")
+local boron_chunk_graphics = require("__subterranio-assets__.fulgora.graphics.boron-chunk.boron-chunk")
+local boron_powder_graphics = require("__subterranio-assets__/fulgora/graphics/boron-powder/boron-powder.lua")
 
 local diamond_image_path = "__subterranio-fulgora__/graphics/entity/diamond.png"
 local diamond_image_size = 256
@@ -8,8 +9,10 @@ local subterrain_gravity = 8
 local subterrain_magnetic_field = 99
 
 return {
-    boron_powder_path = boron_powder.path,
-    boron_powder_size = boron_powder.image_width,
+    boron_chunk_path = boron_chunk_graphics.path,
+    boron_chunk_size = boron_chunk_graphics.image_width,
+    boron_powder_path = boron_powder_graphics.path,
+    boron_powder_size = boron_powder_graphics.image_width,
     cobalt_ore_path = "__subterranio-fulgora__/graphics/entity/cobalt-ore.png",
     cobalt_ore_size = 256,
     cobalt_plate_path = "__subterranio-fulgora__/graphics/entity/cobalt-plate.png",

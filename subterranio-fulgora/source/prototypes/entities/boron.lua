@@ -1,12 +1,11 @@
 local constants = require("scripts.constants")
 local item_sounds = require("__base__.prototypes.item_sounds")
-local boron_chunk_graphics = require("__subterranio-assets__.fulgora.graphics.boron-chunk.boron-chunk")
 
 local chunk_item = {
     type = "item",
     name = "boron-chunk",
-    icon = boron_chunk_graphics.path,
-    icon_size = boron_chunk_graphics.image_width,
+    icon = constants.boron_chunk_path,
+    icon_size = constants.boron_chunk_size,
     subgroup = "subterranio-fulgora-intermediate",
     order = "a-[boron-chunk]",
     inventory_move_sound = item_sounds.resource_inventory_move,

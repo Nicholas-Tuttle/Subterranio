@@ -70,7 +70,7 @@ def create_texture_atlas(image_folder, output_path):
 
     return (len(images), rows, cols, atlas_width, atlas_height, tile_width, tile_height)
 
-def create_lua_info_file(
+def create_lua_sprite_sheet_info_file(
         output_image_path,
         output_lua_info_path, 
         atlas_image_count, 
@@ -95,8 +95,45 @@ def create_lua_info_file(
 """)
         print(f"Created Lua file info at location {os.path.abspath(output_lua_info_path)}")
 
-def main(blend_file_path):
+def create_image_files(image_folder, output_folder, output_image_base_name):
+    absolute_directory_path = os.path.join(os.getcwd(), Path(image_folder))
+    print(f"Finding images at {absolute_directory_path}")
+    image_files = sorted(Path(absolute_directory_path).glob("*.png"))
+    output_image_files = []
+    image_index = 0
+    for image in image_files:
+        output_image_path = os.path.join(output_folder, f"{output_image_base_name}-{image_index}.png")
+        shutil.copy(image, output_image_path)
+        output_image_files.append(output_image_path)
+        image_index += 1
+    
+    # Load all images
+    images = [Image.open(path).convert("RGBA") for path in image_files]
+    image_sizes = [img.size for img in images]
+
+    return (output_image_files, image_sizes)
+
+def create_lua_images_info_file(output_image_files, image_sizes, output_lua_info_path):
+    output_image_info = []
+    for index, image_path in enumerate(output_image_files):
+        image_path = image_path.replace("\\", "/")
+        output_image_info.append((image_path, image_sizes[index]))
+
+    with open(output_lua_info_path, "w") as lua_file:
+        lua_file.write(f"""return {{""")
+        for image_info in output_image_info:
+            lua_file.write(f"""
+    {{
+        path = "{image_info[0]}",
+        image_width = {image_info[1][0]},
+        image_height = {image_info[1][1]}
+    }},""")
+        lua_file.write(f"""
+}}""")
+
+def main(blend_file_path, combine_images):
     blend_file_folder = Path(blend_file_path).parent
+    ## TODO: Make this path configurable
     blender_path = Path("""C:\\Program Files\\Blender Foundation\\Blender 5.1\\blender.exe""")
     if not os.path.exists(blender_path):
         print(f"Blender path does not exist: {blender_path}")
@@ -112,7 +149,6 @@ def main(blend_file_path):
         if """{"start": """ in line and """"end": """ in line and "}" in line:
             frame_count_info = json.loads(line.strip())
             break
-    print(f"Frame count info: {frame_count_info}")
 
     if frame_count_info is None or frame_count_info["start"] is None or frame_count_info["end"] is None:
         print("Could not determine frame count info from blender output")
@@ -164,13 +200,17 @@ def main(blend_file_path):
     source_folder_index = path_parts.index("source")
     mod_folder = path_parts[source_folder_index - 1]
     after_source_path = Path(*path_parts[source_folder_index + 1:])
-    mod_usable_output_image_path = ("__" + mod_folder + "__\\" + str(after_source_path)).replace("\\", "/").replace(".blend", ".png")
-    print(f"Mod usable output image path: {mod_usable_output_image_path}")
 
-    output_image_path = os.path.join(blend_file_folder, f"{blend_file_path.stem}.png")
     output_lua_info_path = os.path.join(blend_file_folder, f"{blend_file_path.stem}.lua")
-    (atlas_image_count, lines_per_file, line_length, atlas_width, atlas_height, tile_width, tile_height) = create_texture_atlas(images_folder, output_image_path)
-    create_lua_info_file(mod_usable_output_image_path, output_lua_info_path, atlas_image_count, lines_per_file, line_length, atlas_width, atlas_height, tile_width, tile_height)
+    if combine_images:
+        mod_usable_output_image_path = ("__" + mod_folder + "__\\" + str(after_source_path)).replace("\\", "/").replace(".blend", ".png")
+        output_image_path = os.path.join(blend_file_folder, f"{blend_file_path.stem}.png")
+        (atlas_image_count, lines_per_file, line_length, atlas_width, atlas_height, tile_width, tile_height) = create_texture_atlas(images_folder, output_image_path)
+        create_lua_sprite_sheet_info_file(mod_usable_output_image_path, output_lua_info_path, atlas_image_count, lines_per_file, line_length, atlas_width, atlas_height, tile_width, tile_height)
+    else:
+        (output_image_paths, image_sizes) = create_image_files(images_folder, blend_file_folder, blend_file_path.stem)
+        mod_usable_output_image_paths = [("__" + mod_folder + "__\\" + str(after_source_path.parent) + "\\" + Path(path).name).replace("\\", "/") for path in output_image_paths]
+        create_lua_images_info_file(mod_usable_output_image_paths, image_sizes, output_lua_info_path)
     shutil.rmtree(images_folder)
 
 if __name__ == "__main__":
@@ -179,7 +219,8 @@ if __name__ == "__main__":
         description="Takes in a folder and combines all png's in that folder into a single texture sheet"
     )
     parser.add_argument("blend_file_path", help="The *.blend file path for these textures")
+    parser.add_argument("--combine", action="store_true", help="Combine all images into a single texture atlas")
     args = parser.parse_args()
 
     absolute_blend_file_path = Path(os.path.join(os.getcwd(), Path(args.blend_file_path)))
-    main(absolute_blend_file_path)
+    main(absolute_blend_file_path, args.combine)

@@ -13,8 +13,6 @@ return {
     boron_chunk_size = boron_chunk_graphics.image_width,
     boron_powder_path = boron_powder_graphics.path,
     boron_powder_size = boron_powder_graphics.image_width,
-    cobalt_ore_path = "__subterranio-fulgora__/graphics/entity/cobalt-ore.png",
-    cobalt_ore_size = 256,
     cobalt_plate_path = "__subterranio-fulgora__/graphics/entity/cobalt-plate.png",
     cobalt_plate_size = 256,
     diamond_image_path = diamond_image_path,

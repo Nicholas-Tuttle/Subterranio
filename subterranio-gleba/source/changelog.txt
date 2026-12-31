@@ -66,3 +66,8 @@ Version: 1.0.4
 Date: 2026-12-14
   Changes:
     - Fixed potential crash on startup for items that have very large stack sizes
+---------------------------------------------------------------------------------------------------
+Version: 1.0.5
+Date: 2026-12-30
+  Changes:
+    - Adding dependency on subterranio-assets for graphics

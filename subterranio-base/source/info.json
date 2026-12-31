@@ -1,12 +1,13 @@
 {
 	"name": "subterranio-base",
-	"version": "1.0.2",
+	"version": "1.0.3",
 	"title": "Subterranio - Base",
 	"author": "Nicholas Tuttle",
 	"factorio_version": "2.1",
 	"dependencies": [
 		"base",
-		"space-age >= 2.1.0"
+		"space-age >= 2.1.0",
+		"subterranio-assets >= 1.0.0"
 	],
 	"space_travel_required": true,
 	"description": "Explore underground caverns, but beware what other creatures lurk in the dark. Bring some lights... and some guns"

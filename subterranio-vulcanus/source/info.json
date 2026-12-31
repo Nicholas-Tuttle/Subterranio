@@ -1,13 +1,14 @@
 {
 	"name": "subterranio-vulcanus",
-	"version": "1.0.4",
+	"version": "1.0.5",
 	"title": "Subterranio - Vulcanus",
 	"author": "Nicholas Tuttle",
 	"factorio_version": "2.1",
 	"dependencies": [
 		"base",
 		"space-age >= 2.1.0",
-        "subterranio-base >= 1.0.1",
+        "subterranio-base >= 1.0.3",
+		"subterranio-assets >= 1.0.0",
 
 		"(?) Assembler-Reskin >= 1.0.3"
 	],

@@ -96,3 +96,8 @@ Version: 1.0.5
 Date: 2026-12-14
   Changes:
     - Fixed issue with underground ruins only appearing the first time the room is generated and causing multplayer desyncs
+---------------------------------------------------------------------------------------------------
+Version: 1.0.6
+Date: 2026-12-30
+  Changes:
+    - Adding dependency on subterranio-assets for graphics

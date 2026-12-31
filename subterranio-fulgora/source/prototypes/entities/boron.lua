@@ -1,11 +1,12 @@
-local constants = require("scripts.constants")
+local boron_chunk_graphics = require("__subterranio-assets__.fulgora.graphics.boron-chunk.boron-chunk")
+local boron_powder_graphics = require("__subterranio-assets__/fulgora/graphics/boron-powder/boron-powder.lua")
 local item_sounds = require("__base__.prototypes.item_sounds")
 
 local chunk_item = {
     type = "item",
     name = "boron-chunk",
-    icon = constants.boron_chunk_path,
-    icon_size = constants.boron_chunk_size,
+    icon = boron_chunk_graphics.path,
+    icon_size = boron_chunk_graphics.image_width,
     subgroup = "subterranio-fulgora-intermediate",
     order = "a-[boron-chunk]",
     inventory_move_sound = item_sounds.resource_inventory_move,
@@ -18,8 +19,8 @@ local chunk_item = {
 local powder_item = {
     type = "item",
     name = "boron-powder",
-    icon = constants.boron_powder_path,
-    icon_size = constants.boron_powder_size,
+    icon = boron_powder_graphics.path,
+    icon_size = boron_powder_graphics.image_width,
     subgroup = "subterranio-fulgora-intermediate",
     order = "a-[boron-powder]",
     inventory_move_sound = item_sounds.resource_inventory_move,
@@ -56,8 +57,8 @@ local powder_tech = {
     name = "boron-powder",
     icons = {
         {
-            icon = constants.boron_powder_path,
-            icon_size = constants.boron_powder_size
+            icon = boron_powder_graphics.path,
+            icon_size = boron_powder_graphics.image_width
         }
     },
     icon_size = 256,

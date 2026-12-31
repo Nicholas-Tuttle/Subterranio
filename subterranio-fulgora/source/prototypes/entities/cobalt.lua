@@ -1,6 +1,7 @@
 local constants = require("scripts.constants")
 local item_sounds = require("__base__.prototypes.item_sounds")
 local cobalt_ore_graphics = require("__subterranio-assets__/fulgora/graphics/cobalt-ore/cobalt-ore.lua")
+local cobalt_plate_graphics = require("__subterranio-assets__/fulgora/graphics/cobalt-plate/cobalt-plate.lua")
 
 local ore_item = {
     type = "item",
@@ -25,8 +26,8 @@ local ore_item = {
 local plate_item = {
     type = "item",
     name = "cobalt-plate",
-    icon = constants.cobalt_plate_path,
-    icon_size = constants.cobalt_plate_size,
+    icon = cobalt_plate_graphics.path,
+    icon_size = cobalt_plate_graphics.image_width,
     subgroup = "subterranio-fulgora-intermediate",
     order = "a-[cobalt-plate]",
     inventory_move_sound = item_sounds.resource_inventory_move,
@@ -62,8 +63,8 @@ local plate_tech = {
     name = "cobalt-plate",
     icons = {
         {
-            icon = constants.cobalt_plate_path,
-            icon_size = constants.cobalt_plate_size
+            icon = cobalt_plate_graphics.path,
+            icon_size = cobalt_plate_graphics.image_width
         }
     },
     icon_size = 256,

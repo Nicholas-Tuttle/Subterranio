@@ -156,7 +156,8 @@ def main(blend_file_path, combine_images):
 
     result = None
     image_folder_name = "images"
-    if frame_count_info["start"] - frame_count_info["end"] == 0:
+    single_frame = frame_count_info["start"] - frame_count_info["end"] == 0
+    if single_frame:
         result = subprocess.run([blender_path, "-b", blend_file_path, "-o", f"""//{image_folder_name}/{blend_file_path.stem}""", "-F", "PNG", "-f", "1"], shell=True)
         print(f"Blender render command result return code: {str(result.returncode)}")
         images_folder = os.path.join(blend_file_folder, image_folder_name)
@@ -202,7 +203,7 @@ def main(blend_file_path, combine_images):
     after_source_path = Path(*path_parts[source_folder_index + 1:])
 
     output_lua_info_path = os.path.join(blend_file_folder, f"{blend_file_path.stem}.lua")
-    if combine_images:
+    if combine_images or single_frame:
         mod_usable_output_image_path = ("__" + mod_folder + "__\\" + str(after_source_path)).replace("\\", "/").replace(".blend", ".png")
         output_image_path = os.path.join(blend_file_folder, f"{blend_file_path.stem}.png")
         (atlas_image_count, lines_per_file, line_length, atlas_width, atlas_height, tile_width, tile_height) = create_texture_atlas(images_folder, output_image_path)

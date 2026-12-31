@@ -7,7 +7,7 @@
 * Bug fixes
 * Graphics updates
     * New graphics for new machines   
-    * AI-placeholder removal
+    * AI-placeholder removal. See [Subterranio-Assets](https://mods.factorio.com/mod/subterranio-assets)
 * Integrations with other mods
 * Additional technologies and cross-planet integrations, some initial ideas include:
     * Increased captivity from Gleba and Vulcanus enemies to harvest biomaterials and intelligence

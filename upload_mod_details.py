@@ -73,7 +73,13 @@ def main(modname, apikeyFilePath):
             descriptionPleaseSeeMainMod += f"This mod only implements the logic for {title}, and works best when including the other Subterranio mods.\n\n"
         else:
             descriptionSubMods = combine_submod_descriptions()
-        body["description"] = descriptionTitle + descriptionDiscord + descriptionDownloadCount + descriptionKofiLink + "\n\n" + descriptionPleaseSeeMainMod + open(descriptionMarkdown, "r").read() + descriptionSubMods
+
+        descriptionAIUsage = ""
+        if modname == "subterranio-assets":
+            descriptionAIUsage = "## AI Disclaimer\n\nNo AI was used to make these assets, all are human-made!"
+        else:
+            descriptionAIUsage = "## AI Disclaimer\n\nNo AI was used for coding this mod. Some AI was used to make placeholder art. These AI art assets are being replaced by human-made art assets in the [Subterranio-Assets](https://mods.factorio.com/mod/subterranio-assets) mod."
+        body["description"] = descriptionTitle + descriptionDiscord + descriptionDownloadCount + descriptionKofiLink + "\n\n" + descriptionPleaseSeeMainMod + open(descriptionMarkdown, "r").read() + descriptionSubMods + "\n\n" + descriptionAIUsage
 
     faqMarkdown = os.path.join(os.path.dirname(os.path.realpath(__file__)), modname, "source", "FAQ.md")
     if os.path.exists(faqMarkdown):
@@ -100,7 +106,7 @@ if __name__ == "__main__":
     args = parser.parse_args()
 
     if args.modname is None:
-        for modname in ["subterranio", "subterranio-base", "subterranio-fulgora", "subterranio-gleba", "subterranio-nauvis", "subterranio-vulcanus"]:
+        for modname in ["subterranio-assets", "subterranio", "subterranio-base", "subterranio-fulgora", "subterranio-gleba", "subterranio-nauvis", "subterranio-vulcanus"]:
             main(modname, args.apikeyFilePath)
     else:
         main(args.modname, args.apikeyFilePath)

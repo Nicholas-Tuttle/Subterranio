@@ -64,7 +64,7 @@ if __name__ == "__main__":
     args = parser.parse_args()
 
     if args.modname is None:
-        for modname in ["subterranio-base", "subterranio-fulgora", "subterranio-gleba", "subterranio-nauvis", "subterranio-vulcanus", "subterranio"]:
+        for modname in ["subterranio-assets", "subterranio-base", "subterranio-fulgora", "subterranio-gleba", "subterranio-nauvis", "subterranio-vulcanus", "subterranio"]:
             main(modname, args.apikeyFilePath)
     else:
         main(args.modname, args.apikeyFilePath)
